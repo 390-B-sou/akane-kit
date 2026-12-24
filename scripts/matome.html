@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>政治資金収支報告書の突き合わせ</title>
+<meta name="claude:search" content="政治資金収支報告書を、取引先の団体の報告書と突き合わせた結果。団体と期間を選ぶと、結論、調べの進み、総括、件数と金額、合わないものの明細と原本の切り抜きを見られる。">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#d5dbe0,#14171a);--panel:light-dark(#fff,#20252a);--ink:light-dark(#0b0d0f,#eef1f3);--mute:light-dark(#4a535b,#a9b3bb);--line:light-dark(#cbd2d8,#3a424a);--edge:light-dark(#59636c,#7d8891);--red:#e8251a;--redt:light-dark(#c5170d,#ff8a80);--redb:light-dark(#fde3e1,#4a2321);--grn:light-dark(#1f7a45,#6fd39a);--yel:light-dark(#fdf0d9,#43371f);--sub:light-dark(#eef1f3,#2a3036)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Noto Sans JP",system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid #ffb000;outline-offset:2px}
+.w{max-width:1080px;margin:auto;padding:0 12px}
+header{background:#0b0d0f;color:#eef1f3;padding:14px 0 18px}h1{font-size:18px;margin:0;font-weight:900}
+.pick{display:grid;gap:12px}.pick label,.pick .per{display:grid;gap:4px;font-size:13px;color:#c3cad0}.pick label b,.pick .per>b{color:#fff;font-size:15px;margin-right:8px}
+.pick select{width:100%;min-height:48px;padding:8px 12px;background:#20252a;border:1px solid #59636c;border-radius:0;font-size:16px;font-weight:700;color:#fff}.pick .a select{background:var(--red);border-color:var(--red);font-size:17px}
+.ys{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;color:#fff}
+@media(min-width:800px){.pick{grid-template-columns:1.3fr 1.3fr 1fr}}
+main{padding:12px 0 40px}.c{background:var(--panel);padding:14px;margin-bottom:12px}
+h2{font-size:17px;margin:0 0 4px;font-weight:900}h3{font-size:15px;margin:18px 0 4px}
+.fl{display:flex;justify-content:space-between;align-items:center;gap:10px}.mute{color:var(--mute);font-size:13px}.r{text-align:right}
+.tag{font-size:14px;font-weight:700;padding:3px 10px;color:#fff;white-space:nowrap}.go{background:#b45f00}.ok{background:#1f7a45}
+.bar{height:12px;background:var(--line);margin:10px 0 6px}.bar i{display:block;height:100%;background:#b45f00}.bar.f i{background:#1f7a45}
+.btn{display:inline-block;border:2px solid var(--ink);background:none;padding:9px 14px;font-weight:700;min-height:44px}.btn.k{background:var(--ink);color:var(--panel)}.full{width:100%;margin-top:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}.chips button{border:1px solid var(--edge);background:var(--panel);padding:6px 11px;font-size:14px;font-weight:700;min-height:40px}
+.sc{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:13.5px}th{font-size:12.5px;text-align:right;border-bottom:2px solid var(--ink);padding:5px 4px;font-weight:700;vertical-align:bottom;white-space:nowrap}td{border-bottom:1px solid var(--line);padding:8px 4px;text-align:right;vertical-align:top;white-space:nowrap}
+th:first-child,td:first-child,.l{text-align:left!important}.wr{white-space:normal;line-height:1.4;overflow-wrap:anywhere}td small{display:block;color:var(--mute);font-size:12px;white-space:normal}
+th button{border:0;background:none;padding:4px 0;font-weight:700;font-size:12.5px;min-height:32px}.in{color:light-dark(#0b5d8a,#7cc4ee);font-weight:700}.no{color:var(--mute);opacity:.6}
+tr.sum td{border-top:2px solid var(--ink);font-weight:800}tr.cy td{color:var(--mute)}tr.fx td{background:var(--yel)}tr.ht td{background:var(--redb)}tr[data-i]{cursor:pointer}
+.yr td:first-child,.yr th:first-child{white-space:nowrap;position:sticky;left:0;background:var(--panel)}@media(max-width:480px){.yr{font-size:11.8px;letter-spacing:-.02em}.yr td,.yr th{padding-left:3px;padding-right:0}}
+.st{display:grid;grid-template-columns:1fr auto auto 14px;column-gap:14px;align-items:baseline;width:100%;padding:11px 4px;border:0;border-bottom:1px solid var(--line);background:none;text-align:right;min-height:44px}.st b{text-align:left}.st.s{padding-left:20px}.g{color:var(--grn)}.n{color:var(--redt)}
+.q1{border-top:1px solid var(--line);padding:11px 0}.q1 summary{display:flex;justify-content:space-between;gap:10px;font-weight:700;cursor:pointer;list-style:none}.q1 summary::-webkit-details-marker{display:none}.q1 p{margin:3px 0 0}
+.card{background:var(--panel);border-left:6px solid var(--edge);margin-bottom:12px}.ch{display:flex;justify-content:space-between;gap:10px;padding:12px 14px;font-weight:700}.bd{color:#fff;font-weight:700;padding:7px 14px;font-size:14px}.b1{background:#1f7a45}.b2{background:#9a5600}.b3{background:#d41f15}.b4{background:#5b656e}
+.non{padding:10px 14px;background:repeating-linear-gradient(135deg,var(--redb) 0 9px,transparent 9px 18px)}.non.u{background:var(--sub)}.ex{padding:10px 14px}.ex img{display:block;width:100%;max-width:760px;border:1px solid var(--edge);margin-top:6px;background:#fff}.am{font-size:18px;font-weight:900}.two{display:grid}@media(min-width:800px){.two{grid-template-columns:1fr 1fr}}
+a{color:inherit;text-underline-offset:3px}.lk{border:0;background:none;padding:8px 0;text-decoration:underline;text-underline-offset:3px;font-size:13.5px}
+footer{color:var(--mute);font-size:13px;padding-bottom:50px}
+.on{background:var(--ink)!important;color:var(--panel)!important}main.w{margin-top:12px}.st.ss{padding-left:36px}.fl .lk{white-space:nowrap}h1{margin-bottom:10px}.say p{margin:6px 0}.say ul{margin:6px 0;padding-left:20px}.say li{margin:3px 0}.b5{background:#33597a}
+.cm{padding:10px 14px;background:var(--sub);font-size:14px}.cm p{margin:2px 0}
+@media print{:root{color-scheme:light}body{background:#fff;font-size:12px}.pick,.chips,.lk,#dm{display:none}.card,.c,.two{break-inside:avoid}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style></head><body>
+<header><div class="w"><h1>政治資金収支報告書の突き合わせ</h1><div class="pick">
+<label class="a"><span><b>基準団体（A）</b>調べを行った団体</span><select id="A"></select></label>
+<label><span><b>取引団体（b）</b>Aとお金のやりとりがある団体</span><select id="B"></select></label>
+<div class="per"><b>対象期間</b><div class="ys"><select id="Y0" aria-label="始まりの年"></select>〜<select id="Y1" aria-label="終わりの年"></select></div></div>
+</div></div></header>
+<main class="w"><section class="c say" id="s0" hidden></section><section class="c" id="pg"></section><section class="c" id="s1"></section><section class="c" id="s2"></section><section class="c" id="s3"></section><section class="c say" id="s4" hidden></section><section id="dt"></section></main>
+<footer class="w"><p>公開されている政治資金収支報告書を機械で読み取り、突き合わせた<strong>確認の候補</strong>です。読み違いを含むことがあり、合わない所があっても、不正や記載漏れとは限りません。判断の前に、原本を確かめてください。</p><p id="ft"></p></footer>
+<script type="application/json" id="data">/*DATA*/</script>
+<script>
+{
+const D = JSON.parse(document.getElementById("data").textContent), $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const yen = v => v == null ? "–" : v < 0 ? "−" + (-v).toLocaleString("ja-JP") : v.toLocaleString("ja-JP"), add = v => v.reduce((x, y) => x + (y || 0), 0);
+const KN = { ok: "合致", ng: "不一致", zu: "ずれ", in: "入金のみ", ou: "出金のみ", sm: "うち5万円未満", se: "説明がついた", un: "確認できない", all: "すべて" }, KB = { ok: "b1", zu: "b2", in: "b3", ou: "b3", se: "b5", un: "b4" };
+const kindOf = r => r[9] === "一致" ? "ok" : r[9] === "説明がついた" ? "se" : /ずれ|候補|金額がちがう/.test(r[9]) ? "zu" : r[9] === "確認できない" ? "un" : r[3] ? "ou" : "in", small = r => r[9] === "合わない" && /5万円未満/.test(r[10]), is = (r, k) => k === "all" || (k === "ng" ? isNg(r) : k === "sm" ? small(r) : kindOf(r) === k), isNg = r => ["zu", "in", "ou"].includes(kindOf(r)), amt = r => r[7] ?? r[8];
+let A = D.base, df = "ng", dmore = 25;
+const mine = () => D.links.filter(r => r[0] === A || r[1] === A), partner = r => r[0] === A ? r[1] : r[0], y0 = () => +$("Y0").value, y1 = () => Math.max(y0(), +$("Y1").value), inY = y => y >= y0() && y <= y1();
+const links = () => mine().filter(r => inY(r[2]) && (!$("B").value || partner(r) === $("B").value)), allY = () => Object.keys(D.orgs[A]).map(Number).sort(), years = () => allY().filter(inY);
+// 文章（まとめ文.md）。「- 」は箇条書き、**太字** だけを使える
+const md = t => { let h = "", u = false; for (const l of t || []) { const b = /^[-・]\s*/.test(l), x = esc(l.replace(/^[-・]\s*/, "")).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>"); if (b !== u) { h += b ? "<ul>" : "</ul>"; u = b; } h += b ? `<li>${x}</li>` : `<p>${x}</p>`; } return h + (u ? "</ul>" : ""); };
+const pdf = (u, p, t = "原本PDF") => u ? `<a href="${esc(u)}${p ? "#page=" + p : ""}" target="_blank" rel="noopener">${t}</a>` : "原本（手元のPDF）";
+const spot = s => `${s[1]}頁` + (s[5] ? s[5][2] ? `・上から${s[5][0]}行目前後（推定）` : `・上から${s[5][0]}行目${s[5][1] && s[5][1] !== s[5][0] ? `（印刷の行番号 ${s[5][1]}）` : ""}` : "");
+function fill() {
+  const P = new Map(); for (const r of mine()) P.set(partner(r), (P.get(partner(r)) || 0) + amt(r)); const Y = allY();
+  $("B").innerHTML = '<option value="">全件</option>' + [...P].sort((x, y) => y[1] - x[1]).map(([n]) => `<option value="${esc(n)}">${esc(n)}${D.orgs[n] ? "" : "（まだ読んでいない）"}</option>`).join("");
+  $("Y0").innerHTML = $("Y1").innerHTML = Y.map(y => `<option value="${y}">${y}年</option>`).join(""); $("Y0").value = Y[0]; $("Y1").value = Y.at(-1);
+}
+function draw() { drawText(); drawProg(); drawSum(); drawCheck(); drawDet(); }
+function drawText() {
+  const s = D.text["結論"], z = D.text["まだ分からないこと"], w = D.text["調べた範囲"], on = A === D.base; $("s0").hidden = !(s && on); $("s4").hidden = !((z || w) && on);
+  if (s) $("s0").innerHTML = `<h2>結論</h2>${md(s)}`; if (z || w) $("s4").innerHTML = (z ? `<h2>まだ分からないこと</h2>${md(z)}` : "") + (w ? `<h2${z ? ' style="margin-top:18px"' : ""}>調べた範囲</h2>${md(w)}` : "");
+}
+function drawProg() {
+  const G = new Map(); for (const r of links()) { const p = partner(r), g = G.get(p) || [0, 0]; g[0]++; g[1] += amt(r); G.set(p, g); }
+  const read = [...G.keys()].filter(n => D.orgs[n]).length, un = [...G].filter(([n]) => !D.orgs[n]).sort((x, y) => y[1][1] - x[1][1]), f = G.size && !un.length;
+  $("pg").innerHTML = `<div class="fl"><h2>調べの進み</h2><span class="tag ${f ? "ok" : "go"}">${f ? "完了" : read ? "一部だけ" : "相手は未読"}</span></div><div class="bar ${f ? "f" : ""}"><i style="width:${G.size ? read / G.size * 100 : 0}%"></i></div>
+  <b>${G.size ? `取引団体 ${G.size}件のうち、${read}件の報告書を読みました` : "この期間に、政治団体との取引は見つかりませんでした"}</b>${G.size && !read ? '<p class="n" style="margin:6px 0">相手の報告書をまだ読んでいないので、合っているかどうかは分かりません。下の数字は、この団体の帳簿に書かれていることだけです。</p>' : ""}
+  ${un.length ? `<details class="q1" style="margin-top:8px"><summary><span>次に読むとよい相手（金額の大きい順）</span><span>${un.length}件 ›</span></summary>${un.slice(0, 20).map(([n, g]) => `<p>${esc(n)}　<span class="mute">${g[0]}件・${yen(g[1])}円</span></p>`).join("")}${un.length > 20 ? `<p class="mute">ほか${un.length - 20}件</p>` : ""}</details>` : ""}
+  <details class="q1"><summary><span>読んだ原本</span><span>${years().length}年分 ›</span></summary>${years().map(y => `<p>${y}年　${D.orgs[A][y].src.map(s => `${pdf(s[0])}（全${s[1]}頁）${s[2] ? `<span class="mute">訂正版（${esc(s[2])}）</span>` : ""}`).join("、")}</p>`).join("")}</details>`;
+}
+const tr = (n, v, c = "", t) => `<tr class="${c}"><td class="wr">${n}</td>${v.map(x => `<td>${yen(x)}</td>`).join("")}${v.length > 1 ? `<td>${t === undefined ? "" : yen(t)}</td>` : ""}</tr>`;
+function drawSum() {
+  const Y = years(), S = Y.map(y => D.orgs[A][y].sum), hd = `<tr><th></th>${Y.map(y => `<th>${y}</th>`).join("")}${Y.length > 1 ? "<th>計</th>" : ""}</tr>`, bad = S.some(s => s && s[4] !== "一致"), g = i => S.map(s => s ? s[i] : null), ch = [];
+  for (let i = 1; i < Y.length; i++) if (Y[i] === Y[i - 1] + 1 && S[i - 1]?.[3] != null && S[i]?.[0] != null) ch.push([Y[i - 1], S[i - 1][3], S[i][0]]); const br = ch.filter(c => c[1] !== c[2]);
+  let h = `<h2>総括</h2><h3 style="margin-top:6px">A団体の報告書</h3><div class="mute">${esc(A)}が、自分の報告書に書いた合計です。「前年から」「翌年へ」は繰越です。（円）</div><div class="sc"><table class="yr">${hd}${tr("前年から", g(0), "cy")}${tr("入金", g(1), "", add(g(1)))}${tr("出金", g(2), "", add(g(2)))}${tr("差引", S.map(s => s && s[1] != null && s[2] != null ? s[1] - s[2] : null), "sum", add(g(1)) - add(g(2)))}${tr("翌年へ", g(3), "cy")}</table></div>
+  <p class="mute">${ch.length ? br.length ? br.map(c => `<b class="n">${c[0]}年の「翌年への繰越」${yen(c[1])}円と、${c[0] + 1}年の「前年からの繰越」${yen(c[2])}円がちがいます。</b>`).join("<br>") : `<b class="g">年をまたぐ繰越は、${ch.length === 1 ? "" : ch.length + "回とも"}つながっています。</b>` : ""}${S.some(s => !s) ? "<br>「–」は、合計を読み取れていない年です。" : ""}${bad ? "<br>足し算が合わない年があり、読み違いの可能性があります。" : ""}</p>`;
+  const L = links(), io = (y, k) => add(L.filter(r => r[2] === y && r[k] === A).map(amt)), I = Y.map(y => io(y, 1)), O = Y.map(y => io(y, 0)), cn = f => new Set(L.filter(f).map(partner)).size;
+  h += `<h3>団体間取引（${esc($("B").value || "全団体")}）</h3><div class="mute">入金・出金のうち、政治団体が相手の分です。（円）</div><div class="sc"><table class="yr">${hd}${tr("団体の数", Y.map(y => cn(r => r[2] === y)), "", cn(() => true))}${tr("入金", I, "", add(I))}${tr("出金", O, "", add(O))}${tr("差引", I.map((x, i) => x - O[i]), "sum", add(I) - add(O))}</table></div>`; $("s1").innerHTML = h;
+  const st = (k, c, s) => { const z = L.filter(r => is(r, k)); return `<button class="st ${s ? s === "s" ? "ss" : "s" : ""}" data-k="${k}"><b class="${c}">${KN[k]}</b><span>${z.length}件</span><span>${yen(add(z.map(amt)))}円</span><span class="mute">›</span></button>`; };
+  $("s2").innerHTML = `<h2>突き合わせの結果</h2><div class="mute">行を押すと、その明細へ移ります。</div>${st("ok", "g")}${st("ng", "n")}${st("zu", "", 1)}${st("in", "", 1)}${L.some(small) ? st("sm", "mute", "s") : ""}${st("ou", "", 1)}${L.some(r => kindOf(r) === "se") ? st("se", "") : ""}${st("un", "")}<p class="mute">入金のみ＝受けた側にだけ記載。出金のみ＝払った側にだけ記載。5万円未満の分は、払った側が合計だけを書いた可能性があるので、分けて示しています。ずれ＝日付・名前・金額のどれかがちがうが、同じ取引と思われるもの。<br>確認できない＝相手の報告書を読んでいない・見つからない、または少額などで内訳が書かれていない。</p>`;
+  $("s2").querySelectorAll("[data-k]").forEach(x => x.onclick = () => { df = x.dataset.k; dmore = 25; drawDet(); $("dt").scrollIntoView(); });
+}
+function drawCheck() {
+  const C = D.checks.filter(r => r[1] === A && inY(r[2])), q = (k, note) => { const z = C.filter(r => r[0] === k); return `<details class="q1"><summary><span>${k}</span><span>${z.length ? z.length + "件 ›" : "なし"}</span></summary>${z.map(r => `<p><b>${esc(r[4])}</b>　${yen(r[5])}円<br><span class="mute">${esc(r[3] || r[2] + "年の合計")}　${esc(r[7])}　${r[6].map(([p, u]) => `${pdf(u, p)} ${p}頁`).join("、")}</span></p>`).join("")}</details><p class="mute" style="margin:-6px 0 8px">${note}</p>`; };
+  $("s3").innerHTML = `<h2>要確認</h2>${q("海外の団体", "寄附とパーティー収入の、名前だけを見た範囲です。国籍や株主は報告書に載らないので、分かりません。")}${q("宗教法人", "名前に、宗教法人・神社・寺・教会などの語が付くものを探した範囲です。")}${q("限度額を超える個人", "読んだ報告書だけを、同じ名前の人で合計した候補です。同姓同名や読み違いがありえます。名前は出していません。")}`;
+}
+function drawDet() {
+  const sel = links().filter(r => is(r, df)), G = new Map(); for (const r of sel) { const p = partner(r); G.has(p) ? G.get(p).push(r) : G.set(p, [r]); }
+  const Gs = [...G].map(([p, v]) => [p, v.sort((x, y) => amt(y) - amt(x)), add(v.map(amt))]).sort((x, y) => y[2] - x[2]); let n = 0; const out = [];
+  for (const [p, v] of Gs) { if (n >= dmore) break; const z = v.slice(0, dmore - n); n += z.length; out.push(`<div class="card"><div class="ch"><span>${esc(p)}</span><span style="font-weight:400;white-space:nowrap">${v.length}件</span></div>${z.map(item).join("")}</div>`); }
+  $("dt").innerHTML = `<div class="c"><div class="fl"><h2>明細：${df === "sm" ? "入金のみ（5万円未満）" : KN[df]} ${sel.length}件</h2><button class="lk" id="bk">総括へ戻る</button></div><div class="chips">${["all", "ok", "ng", "zu", "in", "sm", "ou", "se", "un"].filter(k => !["sm", "se"].includes(k) || links().some(r => is(r, k))).map(k => `<button data-d="${k}" class="${k === df ? "on" : ""}">${k === "sm" ? "5万円未満" : KN[k]}</button>`).join("")}</div>${sel.length ? '<p class="mute" style="margin:0">「○頁」は、原本PDFの何枚目か。「○行目」は、その頁の明細の表で、見出しのすぐ下を1行目として数えます。空の行や、線で消された行も1行と数えます。</p>' : '<p class="mute">該当する明細はありません。</p>'}</div>${out.join("")}${sel.length > n ? `<button class="btn full c" id="dm">さらに表示（残り${sel.length - n}件）</button>` : ""}`;
+  $("dt").querySelectorAll("[data-d]").forEach(x => x.onclick = () => { df = x.dataset.d; dmore = 25; drawDet(); }); $("bk").onclick = () => $("s1").scrollIntoView(); if ($("dm")) $("dm").onclick = () => { dmore += 50; drawDet(); };
+}
+function item(r) {
+  const k = kindOf(r), T = { ok: "合致", zu: "ずれ：" + r[9].replace(/（候補）/, ""), in: small(r) ? "入金のみ（少額）：払った側に記載なし" : "入金のみ：払った側に記載なし", ou: "出金のみ：受けた側に記載なし", se: "説明がついた", un: "確認できない" }[k];
+  const side = (who, s, d, v) => s ? `<div class="ex"><div class="mute"><b>${esc(who)}の帳簿</b></div><span class="am">${yen(v)}円</span><br>${esc(d || "日付が読めない")}・${esc(s[2])}${s[3] ? `・目的「${esc(s[3])}」` : ""}${D.pics[s[0]] ? `<img alt="原本の切り抜き" src="${D.pics[s[0]]}">` : ""}<div class="mute">${pdf(s[4], s[1])} <b>${spot(s)}</b></div></div>` : `<div class="non ${k === "un" || k === "se" ? "u" : ""}"><div class="mute"><b>${esc(who)}の帳簿</b></div>${k === "un" ? esc(r[10]) : "記載が見つかりません"}${small(r) ? '<div class="mute">5万円未満なので、ほかの支出とまとめて、合計だけを書いた可能性があります。</div>' : ""}</div>`;
+  const c = [r[3], r[4]].flatMap(s => s && D.text[s[0]] || []);
+  return `<div class="bd ${small(r) ? "b2" : KB[k]}">${esc(T)}</div><div class="two">${side(r[0], r[3], r[5], r[7])}${side(r[1], r[4], r[6], r[8])}</div>${r[10] && (k === "zu" || k === "se") ? `<div class="mute" style="padding:0 14px 10px">${esc(r[10])}</div>` : ""}${c.length ? `<div class="cm"><b>確かめたこと</b>${md(c)}</div>` : ""}`;
+}
+$("A").innerHTML = Object.keys(D.orgs).map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join(""); $("A").value = A;
+$("A").onchange = () => { A = $("A").value; df = "ng"; dmore = 25; fill(); draw(); }; for (const i of ["B", "Y0", "Y1"]) $(i).onchange = () => { if (y1() !== +$("Y1").value) $("Y1").value = y0(); dmore = 25; draw(); };
+$("ft").textContent = `読んだ報告書 ${D.books}冊・${D.pages}頁。読み違いの直し ${D.fixes}件。${D.left ? `頁の小計と合わないまま残っている頁 ${D.left}頁。` : ""}作成日 ${D.at}。出典：各団体の収支報告書（政治資金センター、選挙管理委員会、総務省の公開資料）。`;
+fill(); if (!links().some(isNg)) df = links().some(r => kindOf(r) === "ok") ? "ok" : "un"; draw();
+}
+</script></body></html>

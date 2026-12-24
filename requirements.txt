@@ -1,0 +1,5 @@
+rapidocr>=3.10,<3.11
+onnxruntime>=1.29
+opencv-python-headless>=5.0
+numpy>=2
+pypdfium2>=5
